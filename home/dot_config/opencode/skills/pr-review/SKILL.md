@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Use when asked to review a pull request; provide findings in conversation without publishing GitHub comments.
+description: Use when explicitly asked to review a GitHub pull request, whether it is the user's or someone else's.
 ---
 
 # PR review
@@ -14,8 +14,16 @@ description: Use when asked to review a pull request; provide findings in conver
 3. Read applicable repository instructions and referenced standards. Review both
    correctness/security and explicit conventions/test quality. If delegating,
    pass the actual checkout, base/head, and rule-discovery requirement.
-4. Return scope/base, sources read, actionable findings by severity with file:line
-   and concrete failure scenarios, checks performed/skipped, and verdict.
+4. Lead with actionable findings in priority order, each with file:line and
+   concrete impact. Cite explicit rules where applicable and separate optional
+   suggestions. Say when there are no actionable findings, then state scope/base
+   and material limits. Mark the review incomplete if missing required guidance
+   or context prevents a reliable review.
+5. Briefly answer both questions with evidence from the diff:
+   - Is this the smallest change that actually solves the problem? If not, point
+     out what can be removed without losing behavior or useful coverage.
+   - Would you be proud to stand behind this diff, line by line? If not, say
+     what you'd change and why.
 
 Do not reset, clean, or switch an existing checkout. Do not create a worktree
 unless requested. Do not fix code or publish comments/reviews without separate

@@ -20,6 +20,25 @@
 - Follow repository-specific instructions and tool conventions; do not impose
   conventions from an unrelated project. Do not create worktrees unless requested.
 
+## Review before committing
+
+- For “review my changes,” use `code-reviewer` on local changes. Use `pr-review`
+  only when asked to review a GitHub PR.
+- Before making a user-requested commit, stage only the intended changes and
+  dispatch `code-reviewer` with the actual checkout, base (`HEAD`, or no parent
+  for a first commit), and staged-only scope. The reviewer must read applicable
+  project rules itself. Commit from the reviewed index; don't use `git commit`
+  options or path arguments that select or stage different content.
+- Check whether active commit hooks can change the index. If they can, use the
+  project's documented workflow to prepare and stage those changes before review.
+  If a hook can still change the reviewed index during commit, or you can't tell,
+  pause and ask. Keep hooks enabled.
+- Reuse a completed review only if it covered the same staged snapshot and base.
+  Recheck both just before committing; if either changes, review again. Show
+  the review findings. If the review is incomplete or an actionable finding
+  remains unresolved, pause and ask what to do. Optional suggestions don't block.
+- Review does not authorize edits, commits, or pushes.
+
 ## Work dossiers and plans
 
 - Keep planning/research artifacts outside project repositories, under `~/notes/ai/`.
